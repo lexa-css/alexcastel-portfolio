@@ -1,0 +1,201 @@
+.sc-hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 7rem 1.5rem 5rem;
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255, 255, 255, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(255, 255, 255, 0.05),
+      transparent 35%
+    ),
+    var(--bg);
+}
+
+.sc-hero-inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 4rem;
+  align-items: center;
+}
+
+.sc-hero-text {
+  max-width: 720px;
+}
+
+.sc-hero-kicker {
+  margin-bottom: 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 58%, white);
+}
+
+.sc-hero-title {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(2.8rem, 7vw, 5.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+  color: var(--ink);
+}
+
+.sc-hero-body {
+  max-width: 620px;
+  margin: 1.6rem 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--text-main) 86%, white);
+}
+
+.sc-hero-actions {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.sc-hero-visual {
+  position: relative;
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+}
+
+.sc-logo-wrap {
+  position: relative;
+  width: min(340px, 78vw);
+  aspect-ratio: 1;
+}
+
+.sc-logo-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  padding: 1px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.55),
+      rgba(255, 255, 255, 0.06)
+    ),
+    color-mix(in srgb, var(--bg) 86%, white);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.28),
+    inset 0 0 60px rgba(255, 255, 255, 0.04);
+}
+
+.sc-logo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(255, 255, 255, 0.14),
+      transparent 28%
+    ),
+    color-mix(in srgb, var(--bg) 92%, black);
+}
+
+.sc-hero-monogram {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  color: var(--ink);
+}
+
+.sc-hero-orbit {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sc-hero-orbit-one {
+  width: 76%;
+  height: 76%;
+}
+
+.sc-hero-orbit-two {
+  width: 54%;
+  height: 54%;
+  transform: rotate(35deg);
+}
+
+.sc-hero-card {
+  position: absolute;
+  right: 0;
+  bottom: 2rem;
+  max-width: 230px;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--bg) 86%, white);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+}
+
+.sc-hero-card span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--text-main) 60%, white);
+}
+
+.sc-hero-card strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .sc-hero {
+    min-height: auto;
+    padding-top: 6.5rem;
+  }
+
+  .sc-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .sc-hero-visual {
+    min-height: 340px;
+  }
+
+  .sc-hero-card {
+    right: 1rem;
+    bottom: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .sc-hero-title {
+    letter-spacing: -0.055em;
+  }
+
+  .sc-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sc-logo-wrap {
+    width: min(280px, 82vw);
+  }
+}

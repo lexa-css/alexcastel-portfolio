@@ -1,0 +1,126 @@
+/* =========================
+   Footer
+   ========================= */
+
+.sc-footer {
+  background: linear-gradient(180deg, var(--tint-contact), #ffffff);
+  border-top: 1px solid var(--border-soft);
+  padding: 3rem 1.5rem 1.8rem;
+}
+
+/* Layout */
+
+.sc-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* =========================
+   Brand / Left
+   ========================= */
+
+.sc-footer-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-footer-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sc-footer-role {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* =========================
+   Navigation / Right
+   ========================= */
+
+.sc-footer-nav {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.sc-footer-nav a {
+  font-size: 0.75rem;
+  font-weight: 500; /* balances GitHub visually */
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  position: relative;
+  text-decoration: none;
+}
+
+/* Subtle underline accent */
+
+.sc-footer-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent-main);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.sc-footer-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Keyboard accessibility */
+
+.sc-footer-nav a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* =========================
+   Bottom meta
+   ========================= */
+
+.sc-footer-meta {
+  max-width: 1120px;
+  margin: 1.8rem auto 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* =========================
+   Mobile
+   ========================= */
+
+@media (max-width: 640px) {
+  .sc-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sc-footer-nav {
+    margin-top: 1rem;
+  }
+
+  .sc-footer-meta {
+    text-align: left;
+  }
+}

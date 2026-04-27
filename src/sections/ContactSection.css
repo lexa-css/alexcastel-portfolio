@@ -1,0 +1,119 @@
+/* Contact Section */
+.sc-contact {
+  padding: 6rem 1.5rem;
+  border-top: 1px solid var(--border-soft);
+  background: var(--tint-contact);
+}
+
+.sc-contact-inner {
+  width: min(var(--max-width), 100%);
+  margin: 0 auto;
+}
+
+.sc-contact-header {
+  max-width: 680px;
+  margin-bottom: 3rem;
+}
+
+.sc-contact-kicker {
+  margin: 0 0 0.65rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 45%, white);
+}
+
+.sc-contact-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.sc-contact-intro {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp(1rem, 1.3vw, 1.08rem);
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--text-main) 88%, white);
+}
+
+/* Grid */
+.sc-contact-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .sc-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Cards */
+.sc-contact-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg-soft) 86%, white);
+  box-shadow: var(--shadow-soft);
+}
+
+.sc-contact-card h3 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+/* Shared social links */
+.sc-contact-links {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.sc-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: fit-content;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--text-main) 88%, white);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sc-contact-link:hover {
+  color: var(--accent-main);
+  transform: translateX(3px);
+  text-decoration: none;
+}
+
+.sc-contact-link .icon {
+  color: var(--accent-main);
+}
+
+/* Help list */
+.sc-contact-list {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sc-contact-list li {
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--text-main) 88%, white);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sc-contact {
+    padding: 5rem 1.25rem;
+  }
+
+  .sc-contact-header {
+    margin-bottom: 2.25rem;
+  }
+}
