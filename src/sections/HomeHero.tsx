@@ -16,15 +16,18 @@ export const HomeHero: React.FC = () => {
           </p>
 
           <h1 className="sc-hero-title">
-            Frontend Developer Building Elegant, Scalable React Applications
-          </h1>
+  Design-minded Frontend Developer Building High-Performance React Apps
+</h1>
 
-          <p className="sc-hero-body">
-            I’m Alex Castel, a frontend developer with a designer’s eye. I build
-            clean, responsive React applications focused on strong component
-            architecture, accessible UI, performance, and SEO-friendly structure.
-          </p>
-
+         <p className="sc-hero-body">
+  I’m Alex Castel, a frontend developer who blends clean React architecture
+  with a designer’s eye for layout, usability, and polished digital experiences.
+</p>
+<div className="sc-hero-badges">
+  <span>React</span>
+  <span>Responsive UI</span>
+  <span>SEO-ready</span>
+</div>
           <div className="sc-hero-actions">
             <Button variant="ghost" onClick={() => scrollTo("#projects")}>
               View projects
@@ -47,8 +50,8 @@ export const HomeHero: React.FC = () => {
           </div>
 
           <div className="sc-hero-card">
-            <span>Currently building</span>
-            <strong>React · Vite · SEO-ready sites</strong>
+           <span>Core Focus</span>
+<strong>React · UI Systems · Performance</strong>
           </div>
         </div>
       </div>
