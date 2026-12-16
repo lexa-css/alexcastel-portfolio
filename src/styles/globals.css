@@ -1,7 +1,10 @@
 
 /* ========================================
-   GLOBAL STYLES
+   ALEX CASTEL — HYBRID EDITORIAL
+   Global Styles
    ======================================== */
+
+/* 01. Reset */
 
 *,
 *::before,
@@ -29,15 +32,24 @@ body {
   min-height: 100vh;
 }
 
-/* Typography */
+/* 02. Contextual themes */
+
+[data-theme] {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* 03. Typography */
 
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5,
+h6 {
   margin: 0;
   font-family: var(--font-display);
-  color: var(--ink);
+  color: inherit;
   line-height: 1.05;
   font-weight: 600;
 }
@@ -51,6 +63,15 @@ a {
   text-decoration: none;
 }
 
+/* Preserve recognizable links in prose */
+
+.section-copy a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 04. Form elements */
+
 button,
 input,
 textarea,
@@ -62,6 +83,12 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* 05. Media */
+
 img,
 picture,
 video {
@@ -69,11 +96,12 @@ video {
   max-width: 100%;
 }
 
-img {
+img,
+video {
   height: auto;
 }
 
-/* Shared layout */
+/* 06. Shared layout */
 
 .section-inner {
   width: min(var(--max-width), 100%);
@@ -102,7 +130,7 @@ img {
   color: var(--muted);
 }
 
-/* Accessibility */
+/* 07. Accessibility */
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -114,21 +142,7 @@ img {
   color: var(--on-accent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Shared icons */
+/* 08. Shared icons */
 
 .icon {
   width: 1rem;
@@ -154,4 +168,20 @@ img {
 
 .icon-white {
   color: var(--color-ivory);
+}
+
+/* 09. Motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
