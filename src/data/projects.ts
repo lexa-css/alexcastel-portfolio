@@ -1,56 +1,114 @@
+import pharmacyDesktop from "../assets/projects/pharmacy-desktop.webp";
+
+export type ProjectStatus =
+  | "live"
+  | "in-development"
+  | "archived";
+
 export interface Project {
   id: string;
   title: string;
   role: string;
-  tags: string[];
   description: string;
   year: string;
+  tags: string[];
+
+  category: string;
+  status: ProjectStatus;
+  featured: boolean;
+
   link?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export const projects: Project[] = [
-{
+ {
   id: "third-avenue-pharmacy",
   title: "Third Avenue Pharmacy",
+  category: "Healthcare",
   year: "2026",
   role: "Frontend Developer / Web Designer",
   description:
-    "Designed and developed a modern business website for an independent pharmacy focused on trust, accessibility, and local SEO. Built with React and Vite, optimized for responsive performance and clear patient-first messaging.",
+    "A responsive digital experience for an independent pharmacy, focused on patient trust, accessibility and local search visibility.",
   tags: [
     "React",
+    "TypeScript",
     "Vite",
     "Responsive Design",
     "SEO",
-    "UI Design",
-    "Vercel"
+    "Vercel",
   ],
-  link: "https://thirdavenuepharmacy.com"
+  status: "live",
+  featured: true,
+  link: "https://thirdavenuepharmacy.com",
+  image: pharmacyDesktop,
+  imageAlt:
+    "Third Avenue Pharmacy desktop homepage featuring a dark interface, pharmacy services and patient contact information.",
 },
+
+  {
+    id: "sunset-cult",
+    title: "Sunset Cult",
+    category: "Creative Project",
+    year: "2026",
+    role: "Web Development",
+    description:
+      "An upcoming digital experience currently in development.",
+    tags: [],
+    status: "in-development",
+    featured: true,
+  },
+
+  {
+    id: "drone-sar-alliance",
+    title: "Drone SAR Alliance",
+    category: "Search & Rescue",
+    year: "2026",
+    role: "Web Development",
+    description:
+      "An upcoming website for a drone search-and-rescue organization.",
+    tags: [],
+    status: "in-development",
+    featured: true,
+  },
+
   {
     id: "sunset-archive",
     title: "Sunset Cult Fashion Archive",
-    role: "React · Firebase · UI/UX",
-    tags: ["Fashion-Tech", "CRUD App", "Archive"],
-    description:
-      "A digital archive system for cataloging garments, fabrics, and looks with searchable filters and custom fields for designers.",
+    category: "Fashion Technology",
     year: "2024",
+    role: "React / Firebase / UI Design",
+    description:
+      "A digital archive system for cataloging garments, fabrics and looks with searchable filters.",
+    tags: ["React", "Firebase", "CRUD"],
+    status: "archived",
+    featured: false,
   },
+
   {
     id: "sunset-blog",
     title: "Sunset Cult Travel & Studio Blog",
-    role: "WordPress · Custom Theme",
-    tags: ["Editorial", "WordPress", "Storytelling"],
-    description:
-      "A custom blog experience to document sunsets, travel stories, and process diaries from the studio.",
+    category: "Editorial",
     year: "2024",
+    role: "WordPress / Custom Theme",
+    description:
+      "A custom blog documenting travel stories and creative studio processes.",
+    tags: ["WordPress", "Editorial"],
+    status: "archived",
+    featured: false,
   },
+
   {
     id: "natural-care-book",
     title: "Natural-Care Recipe Book",
-    role: "Angular · CRUD",
-    tags: ["Web App", "Wellness"],
+    category: "Web Application",
+    year: "2023",
+    role: "Angular / CRUD",
     description:
       "A recipe manager for natural-care formulas and ingredients.",
-    year: "2023",
+    tags: ["Angular", "CRUD"],
+    status: "archived",
+    featured: false,
   },
 ];
