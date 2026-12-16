@@ -1,57 +1,68 @@
-import React from "react";
+
+import { contactEmail, socialLinks } from "../data/socialLinks";
 import "./ContactSection.css";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { socialLinks } from "../data/socialLinks";
 
-export const ContactSection: React.FC = () => {
+export const ContactSection = () => {
+  const externalLinks = socialLinks.filter(
+    (link) => link.external
+  );
+
   return (
-    <section id="contact" className="sc-contact">
-      <div className="sc-contact-inner">
+    <section
+      id="contact"
+      className="sc-contact"
+      aria-labelledby="contact-title"
+    >
+      <div className="section-inner">
         <header className="sc-contact-header">
-          <p className="sc-contact-kicker">Contact</p>
+          <p className="section-kicker">
+            04 / Start a conversation
+          </p>
 
-          <h2 className="sc-contact-title">
-            Let’s build something clean and effective
+          <h2 id="contact-title" className="section-title">
+            Let’s build
+            <br />
+            something meaningful.
           </h2>
 
-          <p className="sc-contact-intro">
-            I’m open to frontend opportunities, freelance projects, and
-            collaborations where thoughtful design and solid execution matter.
+          <p className="section-copy">
+            I’m open to frontend development opportunities,
+            creative collaborations, and projects where
+            thoughtful design meets technical precision.
           </p>
         </header>
 
-        <div className="sc-contact-grid">
-          <div className="sc-contact-card">
-            <h3>Reach Me</h3>
+        <div className="sc-contact-primary">
+          <p className="sc-contact-label">
+            Good ideas begin with a conversation.
+          </p>
 
-            <div className="sc-contact-links">
-              {socialLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="sc-contact-link"
-                >
-                  <FontAwesomeIcon icon={item.icon} className="icon" />
-                  <span>{item.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="sc-contact-card">
-            <h3>How I Can Help</h3>
-
-            <ul className="sc-contact-list">
-              <li>React websites & landing pages</li>
-              <li>Responsive UI implementation</li>
-              <li>Portfolio & business websites</li>
-              <li>Frontend redesigns</li>
-              <li>SEO-friendly static sites</li>
-            </ul>
-          </div>
+          <a
+            href={`mailto:${contactEmail}`}
+            className="sc-contact-email"
+          >
+            <span>{contactEmail}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
+
+        <nav
+          className="sc-contact-socials"
+          aria-label="Professional profiles"
+        >
+          {externalLinks.map((link) => (
+            <a
+              key={link.id}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sc-contact-social"
+            >
+              {link.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </nav>
       </div>
     </section>
   );

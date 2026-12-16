@@ -1,126 +1,118 @@
-/* =========================
-   Footer
-   ========================= */
+
+/* ========================================
+   FOOTER — HYBRID EDITORIAL
+   ======================================== */
 
 .sc-footer {
-  background: linear-gradient(180deg, var(--tint-contact), #ffffff);
+  background-color: var(--bg);
+  color: var(--ink);
+
+  padding:
+    var(--space-7)
+    var(--page-gutter)
+    var(--space-5);
+
   border-top: 1px solid var(--border-soft);
-  padding: 3rem 1.5rem 1.8rem;
 }
 
-/* Layout */
+/* Main layout */
 
 .sc-footer-inner {
-  max-width: 1120px;
-  margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  gap: 2rem;
-  flex-wrap: wrap;
   align-items: center;
+  gap: var(--space-6);
 }
 
-/* =========================
-   Brand / Left
-   ========================= */
+/* Brand */
 
 .sc-footer-brand {
   display: flex;
   flex-direction: column;
+  gap: var(--space-3);
 }
 
 .sc-footer-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  width: fit-content;
   color: var(--ink);
-  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.065em;
+  line-height: 1;
 }
 
 .sc-footer-role {
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--muted);
-  margin-top: 0.3rem;
-}
-
-/* =========================
-   Navigation / Right
-   ========================= */
-
-.sc-footer-nav {
-  display: flex;
-  gap: 1.4rem;
-  align-items: center;
-}
-
-.sc-footer-nav a {
-  font-size: 0.75rem;
-  font-weight: 500; /* balances GitHub visually */
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink);
-  position: relative;
-  text-decoration: none;
+  line-height: 1.7;
 }
 
-/* Subtle underline accent */
+/* Geometric signature */
 
-.sc-footer-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 1px;
-  background: var(--accent-main);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.2s ease;
+.sc-footer-symbol {
+  display: block;
+  flex-shrink: 0;
+  width: clamp(3rem, 6vw, 5rem);
+  height: auto;
+  color: var(--accent-main);
 }
 
-.sc-footer-nav a:hover::after {
-  transform: scaleX(1);
-}
-
-/* Keyboard accessibility */
-
-.sc-footer-nav a:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-
-/* =========================
-   Bottom meta
-   ========================= */
+/* Bottom metadata */
 
 .sc-footer-meta {
-  max-width: 1120px;
-  margin: 1.8rem auto 0;
-  padding-top: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+
   border-top: 1px solid var(--border-soft);
-  font-size: 0.7rem;
+
   color: var(--muted);
-  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
 }
 
-/* =========================
-   Mobile
-   ========================= */
+/* Back to top */
 
-@media (max-width: 640px) {
+.sc-footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+
+  color: var(--accent-main);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  transition: color var(--transition-fast);
+}
+
+.sc-footer-top:hover {
+  color: var(--accent-hover);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 480px) {
   .sc-footer-inner {
-    flex-direction: column;
     align-items: flex-start;
+    gap: var(--space-4);
   }
 
-  .sc-footer-nav {
-    margin-top: 1rem;
+  .sc-footer-role {
+    max-width: 28ch;
   }
 
   .sc-footer-meta {
-    text-align: left;
+    margin-top: var(--space-6);
   }
 }
