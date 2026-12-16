@@ -1,49 +1,82 @@
 
 import { useEffect, useState } from "react";
+import { navLinks } from "../../data/navLinks";
 import "./Header.css";
-
-const navLinks = [
-  { href: "#projects", label: "Work", id: "projects" },
-  { href: "#about", label: "About", id: "about" },
-  { href: "#skills", label: "Expertise", id: "skills" },
-  { href: "#contact", label: "Contact", id: "contact" },
-] as const;
 
 export const Header = () => {
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Active section tracking
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-35% 0px -35% 0px",
-      }
-    );
-
     const sectionIds = [
       "home",
       ...navLinks.map((link) => link.id),
-      "services",
     ];
 
-    sectionIds.forEach((id) => {
-      const section = document.getElementById(id);
+    const updateActiveSection = () => {
+      const scrollPosition =
+        window.scrollY + window.innerHeight * 0.3;
 
-      if (section) {
-        observer.observe(section);
+      let currentSection = "home";
+
+      for (const id of sectionIds) {
+        const section = document.getElementById(id);
+
+        if (!section) continue;
+
+        const sectionTop =
+          section.getBoundingClientRect().top +
+          window.scrollY;
+
+        if (sectionTop <= scrollPosition) {
+          currentSection = id;
+        }
       }
+
+      // Handle the last section near the page bottom
+      const isAtBottom =
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 4;
+
+      if (isAtBottom && document.getElementById("contact")) {
+        currentSection = "contact";
+      }
+
+      setActive(currentSection);
+    };
+
+    let frameId: number | null = null;
+
+    const handleScroll = () => {
+      if (frameId !== null) return;
+
+      frameId = window.requestAnimationFrame(() => {
+        updateActiveSection();
+        frameId = null;
+      });
+    };
+
+    updateActiveSection();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
     });
 
-    return () => observer.disconnect();
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
+    };
   }, []);
 
+  // Close mobile menu with Escape
   useEffect(() => {
     if (!menuOpen) return;
 
