@@ -1,59 +1,84 @@
-import React from "react";
-import { Button } from "../components/ui/Button";
+
 import "./HomeHero.css";
 
-export const HomeHero: React.FC = () => {
-  const scrollTo = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
+export const HomeHero = () => {
   return (
     <section id="home" className="sc-hero">
-      <div className="sc-hero-inner">
-        <div className="sc-hero-text">
-          <p className="sc-hero-kicker">
-            React Developer · UI Systems · Performance
-          </p>
+      <div className="section-inner sc-hero-inner">
 
-          <h1 className="sc-hero-title">
-  Design-minded Frontend Developer Building High-Performance React Apps
-</h1>
+        <p className="section-kicker sc-hero-kicker">
+          Independent Frontend Developer
+        </p>
 
-         <p className="sc-hero-body">
-  I’m Alex Castel, a frontend developer who blends clean React architecture
-  with a designer’s eye for layout, usability, and polished digital experiences.
-</p>
-<div className="sc-hero-badges">
-  <span>React</span>
-  <span>Responsive UI</span>
-  <span>SEO-ready</span>
-</div>
-          <div className="sc-hero-actions">
-            <Button variant="ghost" onClick={() => scrollTo("#projects")}>
-              View projects
-            </Button>
-            <Button variant="ghost" onClick={() => scrollTo("#contact")}>
-              Contact me
-            </Button>
-          </div>
-        </div>
+        <h1 className="sc-hero-title">
+          <span>Design-minded.</span>
+          <span>Technically driven.</span>
+        </h1>
 
-        <div className="sc-hero-visual" aria-hidden="true">
-          <div className="sc-logo-wrap">
-            <div className="sc-logo-circle">
-              <div className="sc-logo-inner">
-                <span className="sc-hero-monogram">AC</span>
-                <span className="sc-hero-orbit sc-hero-orbit-one" />
-                <span className="sc-hero-orbit sc-hero-orbit-two" />
-              </div>
+        <div className="sc-hero-content">
+          <div className="sc-hero-text">
+            <p className="sc-hero-body">
+              I'm Alex Castel, a frontend developer specializing in React and TypeScript, combining technical precision with a designer's approach to digital experiences.
+            </p>
+
+            <div className="sc-hero-actions">
+              <a href="#projects" className="hero-link-primary">
+                Explore my work
+                <span aria-hidden="true">↓</span>
+              </a>
+
+              <a href="#contact" className="hero-link-secondary">
+                Get in touch
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
 
-          <div className="sc-hero-card">
-           <span>Core Focus</span>
-<strong>React · UI Systems · Performance</strong>
+          <div className="sc-hero-signature" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              {Array.from({ length: 12 }, (_, index) => (
+                <line
+                  key={index}
+                  x1="60"
+                  y1="8"
+                  x2="60"
+                  y2="112"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  transform={`rotate(${index * 15} 60 60)`}
+                />
+              ))}
+
+              <circle
+                cx="60"
+                cy="60"
+                r="16"
+                fill="var(--bg)"
+                stroke="currentColor"
+              />
+
+              <circle
+                cx="60"
+                cy="60"
+                r="3"
+                fill="currentColor"
+              />
+            </svg>
           </div>
         </div>
+
+        <div className="sc-hero-meta">
+          <span>San Diego / Tijuana</span>
+
+          <span className="sc-hero-availability">
+            <span
+              className="availability-dot"
+              aria-hidden="true"
+            />
+            Available for projects
+          </span>
+        </div>
+
       </div>
     </section>
   );
