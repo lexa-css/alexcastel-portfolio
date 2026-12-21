@@ -1,5 +1,4 @@
 
-
 /* ========================================
    PROJECT CARD — HYBRID EDITORIAL
    ======================================== */
@@ -16,7 +15,60 @@
   text-decoration: none;
 }
 
-/* 02. Project imagery */
+/* 02. Editorial metadata */
+
+.sc-project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  padding-bottom: var(--space-3);
+
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sc-project-meta-category {
+  color: var(--accent-main);
+}
+
+/* 03. Project status */
+
+.sc-project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--muted);
+}
+
+.sc-project-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sc-status-live::before {
+  background: #65866b;
+}
+
+.sc-status-in-development::before {
+  background: var(--color-champagne);
+}
+
+.sc-status-archived::before {
+  background: var(--color-gray-light);
+}
+
+/* 04. Project imagery */
 
 .sc-project-visual {
   position: relative;
@@ -37,7 +89,7 @@
   transition: transform 500ms ease;
 }
 
-/* 03. Placeholder artwork */
+/* 05. Placeholder artwork */
 
 .sc-project-placeholder {
   display: flex;
@@ -63,6 +115,7 @@
 
 .sc-project-placeholder-title {
   max-width: 90%;
+
   color: var(--color-ivory);
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 600;
@@ -76,60 +129,6 @@
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-}
-
-/* 04. Project status */
-
-.sc-project-status {
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
-  z-index: 1;
-
-  padding: var(--space-2) var(--space-3);
-
-  background: var(--color-black);
-  color: var(--color-ivory);
-
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.sc-status-live {
-  border-left: 2px solid #8cae92;
-}
-
-.sc-status-in-development {
-  border-left: 2px solid var(--color-champagne);
-}
-
-.sc-status-archived {
-  border-left: 2px solid var(--color-gray-light);
-}
-
-/* 05. External link indicator */
-
-.sc-project-arrow {
-  position: absolute;
-  right: var(--space-4);
-  bottom: var(--space-4);
-
-  display: grid;
-  place-items: center;
-
-  width: 44px;
-  height: 44px;
-
-  background: var(--color-ivory);
-  color: var(--color-ink);
-
-  font-size: 1.25rem;
-
-  transition:
-    background var(--transition-base),
-    color var(--transition-base);
 }
 
 /* 06. Project information */
@@ -151,17 +150,15 @@
   gap: var(--space-4);
 }
 
-.sc-project-category {
-  margin-bottom: var(--space-2);
-
-  color: var(--accent-main);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.sc-project-header-meta {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--space-4);
 }
 
 .sc-project-title {
+  min-width: 0;
   margin: 0;
 
   color: var(--ink);
@@ -169,6 +166,8 @@
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.15;
+
+  overflow-wrap: anywhere;
 }
 
 .sc-project-year {
@@ -194,7 +193,22 @@
   line-height: 1.7;
 }
 
-/* 07. Technology metadata */
+/* 07. External link indicator */
+
+.sc-project-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: var(--accent-main);
+  font-size: 1.5rem;
+  line-height: 1;
+
+  transition: transform var(--transition-base);
+}
+
+/* 08. Technology metadata */
 
 .sc-project-tags {
   display: flex;
@@ -205,6 +219,7 @@
 
   margin: auto 0 0;
   padding: 0;
+
   list-style: none;
 }
 
@@ -217,10 +232,11 @@
 .sc-project-tags li:not(:last-child)::after {
   content: "·";
   margin-left: var(--space-3);
+
   color: var(--accent-main);
 }
 
-/* 08. Project link */
+/* 09. Project link */
 
 .sc-project-link {
   display: inline-flex;
@@ -236,7 +252,7 @@
   text-transform: uppercase;
 }
 
-/* 09. Interaction states */
+/* 10. Interaction states */
 
 @media (hover: hover) and (pointer: fine) {
   a.sc-project-card:hover .sc-project-visual img {
@@ -244,8 +260,7 @@
   }
 
   a.sc-project-card:hover .sc-project-arrow {
-    background: var(--color-champagne);
-    color: var(--color-black);
+    transform: translate(3px, -3px);
   }
 
   a.sc-project-card:hover .sc-project-title {
@@ -258,9 +273,13 @@
   outline-offset: 6px;
 }
 
-/* 10. Responsive layout */
+/* 11. Responsive layout */
 
 @media (max-width: 600px) {
+  .sc-project-meta {
+    font-size: 0.625rem;
+  }
+
   .sc-project-content {
     padding-block: var(--space-4) var(--space-5);
   }
@@ -269,23 +288,24 @@
     padding: var(--space-4);
   }
 
+  .sc-project-header {
+    gap: var(--space-3);
+  }
+
+  .sc-project-header-meta {
+    gap: var(--space-2);
+  }
+
   .sc-project-desc {
     font-size: var(--text-sm);
   }
 
-  .sc-project-status {
-    top: var(--space-3);
-    left: var(--space-3);
-    font-size: 0.625rem;
-  }
-
   .sc-project-arrow {
-    right: var(--space-3);
-    bottom: var(--space-3);
+    font-size: 1.25rem;
   }
 }
 
-/* 11. Reduced motion */
+/* 12. Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   .sc-project-visual img,
@@ -293,7 +313,8 @@
     transition: none;
   }
 
-  a.sc-project-card:hover .sc-project-visual img {
+  a.sc-project-card:hover .sc-project-visual img,
+  a.sc-project-card:hover .sc-project-arrow {
     transform: none;
   }
 }

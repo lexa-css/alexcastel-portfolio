@@ -1,9 +1,18 @@
+
+
 import pharmacyDesktop from "../assets/projects/pharmacy-desktop.webp";
 
 export type ProjectStatus =
   | "live"
   | "in-development"
   | "archived";
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
 
 export interface Project {
   id: string;
@@ -18,12 +27,12 @@ export interface Project {
   featured: boolean;
 
   link?: string;
-  image?: string;
-  imageAlt?: string;
+  image?: ProjectImage;
 }
 
 export const projects: Project[] = [
- {
+
+{
   id: "third-avenue-pharmacy",
   title: "Third Avenue Pharmacy",
   category: "Healthcare",
@@ -42,10 +51,15 @@ export const projects: Project[] = [
   status: "live",
   featured: true,
   link: "https://thirdavenuepharmacy.com",
-  image: pharmacyDesktop,
-  imageAlt:
-    "Third Avenue Pharmacy desktop homepage featuring a dark interface, pharmacy services and patient contact information.",
+  
+image: {
+  src: pharmacyDesktop,
+  alt: "Third Avenue Pharmacy homepage with a dark interface and patient contact panel.",
+  width: 2880,
+  height: 1970,
 },
+},
+
 
   {
     id: "sunset-cult",
