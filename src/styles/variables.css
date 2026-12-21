@@ -1,25 +1,134 @@
+
+/* ========================================
+   ALEX CASTEL — HYBRID EDITORIAL
+   Design Tokens
+   ======================================== */
+
 :root {
-  --bg: #080808;
-  --bg-frame: rgba(8, 8, 8, 0.78);
-  --bg-soft: #111111;
+  /* 01. Primitive colors */
 
-  --ink: #f7f3ea;
-  --text-main: #d8d2c5;
-  --muted: #8f887a;
+  --color-black: #101010;
+  --color-charcoal: #1c1c1c;
+  --color-ink: #171717;
 
-  --accent-main: #d8b98c;
-  --border-soft: rgba(255, 255, 255, 0.12);
-  --focus-ring: rgba(216, 185, 140, 0.45);
+  --color-ivory: #f5f4ef;
+  --color-stone: #e8e5de;
 
-  --max-width: 1120px;
-  --section-padding: 5rem 1.5rem;
+  --color-champagne: #c6a77d;
+  --color-bronze: #80613d;
 
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
+  --color-gray-light: #b5b0a8;
+  --color-gray-dark: #66665f;
+
+  /* 02. Semantic colors — dark default */
+
+  --bg: var(--color-black);
+  --bg-soft: var(--color-charcoal);
+  --bg-frame: rgba(16, 16, 16, 0.94);
+
+  --ink: var(--color-ivory);
+  --text-main: var(--color-ivory);
+  --muted: var(--color-gray-light);
+
+  --accent-main: var(--color-champagne);
+  --accent-hover: #dfc39e;
+  --on-accent: var(--color-black);
+
+  --border-soft: rgba(255, 255, 255, 0.14);
+  --focus-ring: var(--color-champagne);
+
+  /* 03. Typography */
+
+  --font-main: Inter, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --font-display: var(--font-main);
+
+  --font-mono: "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+
+  --text-h1: clamp(3rem, 8vw, 7rem);
+  --text-h2: clamp(2.25rem, 5vw, 4.5rem);
+  --text-h3: clamp(1.25rem, 2.5vw, 2rem);
+
+  --tracking-tight: -0.055em;
+  --tracking-wide: 0.14em;
+
+  /* 04. Spacing */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* 05. Layout */
+
+  --max-width: 1280px;
+  --content-width: 720px;
+
+  --page-gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-space: clamp(4rem, 9vw, 8rem);
+
+  --section-padding:
+    var(--section-space) var(--page-gutter);
+
+  /* 06. Borders and surfaces */
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 24px 70px rgba(0, 0, 0, 0.28);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.12);
 
-  --font-main: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+  /* 07. Motion */
+
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+
+  /* 08. Temporary legacy compatibility */
+
+  --tint-projects: var(--color-black);
+  --tint-about: var(--color-charcoal);
+  --tint-skills: var(--color-black);
+  --tint-contact: var(--color-charcoal);
+
+  --moon-deep: var(--color-charcoal);
+  --moon-soft: var(--color-charcoal);
+  --moon-violet: var(--color-champagne);
+  --sun-gold: var(--color-champagne);
+}
+
+/* ========================================
+   LIGHT SECTION THEME
+   ======================================== */
+
+[data-theme="light"] {
+  --bg: var(--color-ivory);
+  --bg-soft: var(--color-stone);
+  --bg-frame: var(--color-ivory);
+
+  --ink: var(--color-ink);
+  --text-main: var(--color-ink);
+  --muted: var(--color-gray-dark);
+
+  --accent-main: var(--color-bronze);
+  --accent-hover: #62472b;
+  --on-accent: var(--color-ivory);
+
+  --border-soft: rgba(23, 23, 23, 0.16);
+  --focus-ring: var(--color-bronze);
+
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.06);
 }

@@ -1,0 +1,320 @@
+
+/* ========================================
+   PROJECT CARD — HYBRID EDITORIAL
+   ======================================== */
+
+/* 01. Card structure */
+
+.sc-project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  color: var(--ink);
+  background: transparent;
+  text-decoration: none;
+}
+
+/* 02. Editorial metadata */
+
+.sc-project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  padding-bottom: var(--space-3);
+
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sc-project-meta-category {
+  color: var(--accent-main);
+}
+
+/* 03. Project status */
+
+.sc-project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--muted);
+}
+
+.sc-project-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sc-status-live::before {
+  background: #65866b;
+}
+
+.sc-status-in-development::before {
+  background: var(--color-champagne);
+}
+
+.sc-status-archived::before {
+  background: var(--color-gray-light);
+}
+
+/* 04. Project imagery */
+
+.sc-project-visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+}
+
+.sc-project-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 500ms ease;
+}
+
+/* 05. Placeholder artwork */
+
+.sc-project-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+  padding: var(--space-6);
+  gap: var(--space-3);
+
+  background: var(--color-charcoal);
+  text-align: center;
+}
+
+.sc-project-index {
+  color: var(--color-champagne);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+}
+
+.sc-project-placeholder-title {
+  max-width: 90%;
+
+  color: var(--color-ivory);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.15;
+}
+
+.sc-project-placeholder-category {
+  color: var(--color-gray-light);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* 06. Project information */
+
+.sc-project-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: var(--space-5) 0 var(--space-6);
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.sc-project-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.sc-project-header-meta {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--space-4);
+}
+
+.sc-project-title {
+  min-width: 0;
+  margin: 0;
+
+  color: var(--ink);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+
+  overflow-wrap: anywhere;
+}
+
+.sc-project-year {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.sc-project-role {
+  margin-top: var(--space-3);
+
+  color: var(--accent-main);
+  font-size: var(--text-sm);
+}
+
+.sc-project-desc {
+  max-width: 65ch;
+  margin: var(--space-4) 0 var(--space-5);
+
+  color: var(--muted);
+  font-size: var(--text-base);
+  line-height: 1.7;
+}
+
+/* 07. External link indicator */
+
+.sc-project-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: var(--accent-main);
+  font-size: 1.5rem;
+  line-height: 1;
+
+  transition: transform var(--transition-base);
+}
+
+/* 08. Technology metadata */
+
+.sc-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+
+  margin: auto 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.sc-project-tags li {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.sc-project-tags li:not(:last-child)::after {
+  content: "·";
+  margin-left: var(--space-3);
+
+  color: var(--accent-main);
+}
+
+/* 09. Project link */
+
+.sc-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  margin-top: var(--space-5);
+
+  color: var(--accent-main);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 10. Interaction states */
+
+@media (hover: hover) and (pointer: fine) {
+  a.sc-project-card:hover .sc-project-visual img {
+    transform: scale(1.025);
+  }
+
+  a.sc-project-card:hover .sc-project-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  a.sc-project-card:hover .sc-project-title {
+    color: var(--accent-main);
+  }
+}
+
+.sc-project-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 6px;
+}
+
+/* 11. Responsive layout */
+
+@media (max-width: 600px) {
+  .sc-project-meta {
+    font-size: 0.625rem;
+  }
+
+  .sc-project-content {
+    padding-block: var(--space-4) var(--space-5);
+  }
+
+  .sc-project-placeholder {
+    padding: var(--space-4);
+  }
+
+  .sc-project-header {
+    gap: var(--space-3);
+  }
+
+  .sc-project-header-meta {
+    gap: var(--space-2);
+  }
+
+  .sc-project-desc {
+    font-size: var(--text-sm);
+  }
+
+  .sc-project-arrow {
+    font-size: 1.25rem;
+  }
+}
+
+/* 12. Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-project-visual img,
+  .sc-project-arrow {
+    transition: none;
+  }
+
+  a.sc-project-card:hover .sc-project-visual img,
+  a.sc-project-card:hover .sc-project-arrow {
+    transform: none;
+  }
+}

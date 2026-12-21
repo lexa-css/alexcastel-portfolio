@@ -1,60 +1,73 @@
+
 import React from "react";
-import "./PortfolioSection.css";
 import { projects } from "../data/projects";
+import { ProjectCard } from "../components/projects/ProjectCard";
+import "./PortfolioSection.css";
 
 export const PortfolioSection: React.FC = () => {
+  const featuredProjects = projects.filter(
+    (project) => project.featured
+  );
+
+  const archivedProjects = projects.filter(
+    (project) => !project.featured
+  );
+
   return (
-    <section id="projects" className="sc-portfolio">
+    <section id="projects" className="sc-portfolio" data-theme="light">
       <div className="sc-portfolio-inner">
+
         <header className="sc-portfolio-header">
-          <p className="sc-portfolio-kicker">Selected Work</p>
+          <p className="sc-portfolio-kicker">
+            01 / Selected Work
+          </p>
 
           <h2 className="sc-portfolio-title">
-            Frontend Projects & Web Builds
+            Work in practice.
           </h2>
 
           <p className="sc-portfolio-intro">
-            A selection of React applications, business websites, and digital
-            experiences focused on clean UI, responsive design, performance,
-            and real-world usability.
+            A selection of digital experiences built
+            through design thinking, frontend engineering,
+            and thoughtful execution.
           </p>
         </header>
 
         <div className="sc-portfolio-grid">
-          {projects.map((project) => (
-            <article key={project.id} className="sc-project-card">
-              <div className="sc-project-header">
-                <h3 className="sc-project-title">{project.title}</h3>
-                <span className="sc-project-year">{project.year}</span>
-              </div>
-
-              <p className="sc-project-role">{project.role}</p>
-
-              <p className="sc-project-desc">
-                {project.description}
-              </p>
-
-              <div className="sc-project-tags">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="sc-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {project.link && (
-                <a
-                  href={project.link}
-                  className="sc-project-link"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View project →
-                </a>
-              )}
-            </article>
+          {featuredProjects.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+            />
           ))}
         </div>
+
+        {archivedProjects.length > 0 && (
+          <section className="sc-portfolio-archive">
+            <div className="sc-archive-heading">
+              <p>Earlier Work</p>
+              <span>Previous projects & experiments</span>
+            </div>
+
+            <div className="sc-archive-list">
+              {archivedProjects.map((project) => (
+                <article
+                  key={project.id}
+                  className="sc-archive-item"
+                >
+                  <div>
+                    <h3>{project.title}</h3>
+                    <p>{project.category}</p>
+                  </div>
+
+                  <span>{project.year}</span>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
       </div>
     </section>
   );

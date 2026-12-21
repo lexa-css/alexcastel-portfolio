@@ -1,3 +1,4 @@
+
 import { Header } from "./components/layout/Header";
 import { HomeHero } from "./sections/HomeHero";
 import { PortfolioSection } from "./sections/PortfolioSection";
@@ -11,24 +12,12 @@ function App() {
     <>
       <Header />
 
-      <main>
+      <main id="main-content">
         <HomeHero />
-
-        <section id="projects">
-          <PortfolioSection />
-        </section>
-
-        <section id="about">
-          <AboutSection />
-        </section>
-
-        <section id="skills">
-          <SkillsSection />
-        </section>
-
-        <section id="contact">
-          <ContactSection />
-        </section>
+        <PortfolioSection />
+        <AboutSection />
+        <SkillsSection />
+        <ContactSection />
       </main>
 
       <Footer />

@@ -1,9 +1,20 @@
-* {
+
+/* ========================================
+   ALEX CASTEL — HYBRID EDITORIAL
+   Global Styles
+   ======================================== */
+
+/* 01. Reset */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -12,6 +23,39 @@ body {
   background: var(--bg);
   color: var(--text-main);
   font-family: var(--font-main);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 02. Contextual themes */
+
+[data-theme] {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* 03. Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: inherit;
+  line-height: 1.05;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
 }
 
 a {
@@ -19,53 +63,87 @@ a {
   text-decoration: none;
 }
 
-button {
+/* Preserve recognizable links in prose */
+
+.section-copy a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 04. Form elements */
+
+button,
+input,
+textarea,
+select {
   font: inherit;
 }
 
-img {
-  max-width: 100%;
-  display: block;
+button {
+  cursor: pointer;
 }
 
-main {
-  overflow: hidden;
+button:disabled {
+  cursor: not-allowed;
 }
+
+/* 05. Media */
+
+img,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* 06. Shared layout */
 
 .section-inner {
   width: min(var(--max-width), 100%);
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
 .section-kicker {
-  margin-bottom: 0.5rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 45%, white);
+  color: var(--muted);
 }
 
 .section-title {
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  line-height: 1;
-  letter-spacing: -0.055em;
-  color: var(--ink);
+  margin-bottom: var(--space-5);
+  font-size: var(--text-h2);
+  letter-spacing: var(--tracking-tight);
 }
 
 .section-copy {
-  max-width: 620px;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: color-mix(in srgb, var(--text-main) 88%, white);
+  max-width: var(--content-width);
+  font-size: var(--text-lg);
+  line-height: 1.75;
+  color: var(--muted);
 }
 
+/* 07. Accessibility */
+
 :focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 4px;
-  border-radius: 6px;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 5px;
 }
-/* Global Icons */
+
+::selection {
+  background: var(--accent-main);
+  color: var(--on-accent);
+}
+
+/* 08. Shared icons */
+
 .icon {
   width: 1rem;
   height: 1rem;
@@ -89,5 +167,21 @@ main {
 }
 
 .icon-white {
-  color: var(--ink);
+  color: var(--color-ivory);
+}
+
+/* 09. Motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
